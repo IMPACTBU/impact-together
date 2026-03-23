@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Les actions d'IMPACT Together — maraudes, soutien aux demandeurs d'asile, cours de FLE, missions au Togo et projets éducatifs.">
+<title>Nos Actions — IMPACT Together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#42ADEF;--yellow:#F5C842;--green:#7DC243;--pink:#F05A8E;--purple:#8B5CF6;
+  --dark:#0D0D0D;--gray:#6B7280;--light:#F5F4F0;--white:#FFFFFF;
+  --border:rgba(0,0,0,0.08);--nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:box-shadow 0.3s;}
+nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,0.06);}
+.nav-brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:var(--dark);}
+.nav-logo-dots{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:22px;height:22px;}
+.nav-logo-dots span{width:9px;height:9px;border-radius:50%;display:block;}
+.nav-logo-dots span:nth-child(1){background:var(--blue);}
+.nav-logo-dots span:nth-child(2){background:var(--yellow);}
+.nav-logo-dots span:nth-child(3){background:var(--pink);}
+.nav-logo-dots span:nth-child(4){background:var(--green);}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none;}
+.nav-links a{font-size:0.88rem;font-weight:500;color:var(--gray);transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--dark);font-weight:600;}
+.nav-actions{display:flex;align-items:center;gap:12px;}
+.btn-nav-ghost{padding:9px 20px;border-radius:100px;border:1.5px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;color:var(--dark);cursor:pointer;transition:all 0.2s;}
+.btn-nav-ghost:hover{border-color:var(--dark);}
+.btn-nav-primary{padding:9px 22px;border-radius:100px;background:var(--dark);color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;border:none;cursor:pointer;transition:all 0.25s;}
+.btn-nav-primary:hover{background:var(--blue);}
+
+/* PAGE HEADER */
+.page-header{padding-top:var(--nav-h);background:var(--dark);position:relative;overflow:hidden;}
+.page-header-noise{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(66,173,239,0.12) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(125,194,67,0.08) 0%,transparent 40%),radial-gradient(circle at 60% 80%,rgba(240,90,142,0.06) 0%,transparent 40%);}
+.page-header-inner{max-width:1400px;margin:0 auto;padding:90px 48px 80px;position:relative;z-index:1;}
+.page-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+.page-eyebrow span{display:inline-block;width:24px;height:2px;background:var(--green);}
+.page-h1{font-family:'Fraunces',serif;font-size:clamp(3.2rem,6vw,6rem);font-weight:900;line-height:0.95;letter-spacing:-0.03em;color:var(--white);margin-bottom:28px;}
+.page-h1 em{font-style:italic;color:var(--green);}
+.page-header-desc{font-size:1rem;color:rgba(255,255,255,0.5);line-height:1.8;font-weight:300;max-width:520px;margin-bottom:48px;}
+.header-pills{display:flex;gap:10px;flex-wrap:wrap;}
+.header-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:100px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);font-size:0.78rem;font-weight:500;color:rgba(255,255,255,0.65);}
+.header-pill .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+/* FILTER NAV */
+.filter-nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:var(--nav-h);z-index:90;}
+.filter-nav-inner{max-width:1400px;margin:0 auto;padding:0 48px;display:flex;gap:4px;overflow-x:auto;}
+.filter-btn{padding:16px 20px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;color:var(--gray);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;}
+.filter-btn:hover{color:var(--dark);}
+.filter-btn.active{color:var(--dark);font-weight:700;border-bottom-color:var(--dark);}
+
+/* SECTION BASE */
+.section-inner{max-width:1400px;margin:0 auto;padding:0 48px;}
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);margin-bottom:20px;}
+.section-tag::before{content:'';width:24px;height:2px;}
+.section-tag.blue::before{background:var(--blue);}
+.section-tag.green::before{background:var(--green);}
+.section-tag.pink::before{background:var(--pink);}
+.section-tag.yellow::before{background:var(--yellow);}
+.section-tag.purple::before{background:var(--purple);}
+.section-h2{font-family:'Fraunces',serif;font-size:clamp(2.2rem,3.5vw,3rem);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:16px;}
+.section-h2 em{font-style:italic;color:var(--blue);}
+.section-p{font-size:0.95rem;color:var(--gray);line-height:1.8;font-weight:300;}
+
+/* ── ACTION 1 : MARAUDES ── */
+.maraudes-section{padding:100px 0;border-bottom:1px solid var(--border);}
+.maraudes-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.maraudes-text{}
+.maraudes-text .section-p{max-width:460px;margin-bottom:28px;}
+.maraudes-details{display:flex;flex-direction:column;gap:14px;margin-top:32px;}
+.detail-row{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--light);border-radius:12px;}
+.detail-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
+.detail-text h5{font-size:0.88rem;font-weight:600;margin-bottom:3px;}
+.detail-text p{font-size:0.8rem;color:var(--gray);font-weight:300;line-height:1.6;}
+.maraudes-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.maraudecard{border-radius:18px;padding:28px 24px;position:relative;overflow:hidden;transition:transform 0.3s;}
+.maraudecard:hover{transform:translateY(-5px);}
+.maraudecard.big{grid-column:1/3;display:flex;gap:20px;align-items:center;}
+.maraudecard h4{font-family:'Fraunces',serif;font-weight:700;font-size:1rem;margin-bottom:6px;}
+.maraudecard p{font-size:0.8rem;line-height:1.6;font-weight:300;opacity:0.75;}
+.maraudecard .mc-icon{font-size:1.8rem;margin-bottom:12px;}
+.maraudecard.big .mc-icon{font-size:2.4rem;margin-bottom:0;flex-shrink:0;}
+
+/* ── ACTION 2 : DEMANDEURS ASILE ── */
+.asile-section{padding:100px 0;background:var(--dark);border-bottom:1px solid rgba(255,255,255,0.06);}
+.asile-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.asile-text .section-tag{color:rgba(255,255,255,0.4);}
+.asile-text .section-tag.pink::before{background:var(--pink);}
+.asile-text .section-h2{color:var(--white);}
+.asile-text .section-p{color:rgba(255,255,255,0.5);max-width:460px;margin-bottom:32px;}
+.asile-steps{display:flex;flex-direction:column;gap:0;}
+.asile-step{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.asile-step:last-child{border-bottom:none;}
+.asile-step-num{font-family:'Fraunces',serif;font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.25);min-width:28px;padding-top:2px;}
+.asile-step-icon{font-size:1.2rem;flex-shrink:0;}
+.asile-step h5{font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:4px;}
+.asile-step p{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.65;font-weight:300;}
+.asile-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.asile-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:28px 22px;transition:background 0.3s;}
+.asile-stat:hover{background:rgba(255,255,255,0.08);}
+.asile-stat h3{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:6px;}
+.asile-stat p{font-size:0.78rem;color:rgba(255,255,255,0.4);font-weight:300;line-height:1.55;}
+
+/* ── ACTION 3 : FLE ── */
+.fle-section{padding:100px 0;border-bottom:1px solid var(--border);}
+.fle-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.fle-info-cards{display:flex;flex-direction:column;gap:16px;}
+.fle-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start;transition:all 0.3s;}
+.fle-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.07);transform:translateX(6px);}
+.fle-card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.fle-card h4{font-family:'Fraunces',serif;font-weight:700;font-size:0.95rem;margin-bottom:5px;}
+.fle-card p{font-size:0.8rem;color:var(--gray);line-height:1.65;font-weight:300;}
+.fle-quote{background:var(--dark);border-radius:20px;padding:36px;margin-top:4px;}
+.fle-quote p{font-family:'Fraunces',serif;font-size:1.15rem;font-style:italic;color:var(--white);line-height:1.65;margin-bottom:16px;}
+.fle-quote span{font-size:0.78rem;color:rgba(255,255,255,0.4);}
+
+/* ── ACTION 4 : TOGO ── */
+.togo-action-section{padding:100px 0;background:var(--light);border-bottom:1px solid var(--border);}
+.togo-action-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start;}
+.togo-missions{display:flex;flex-direction:column;gap:20px;margin-top:36px;}
+.togo-mission-card{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:28px;transition:all 0.3s;position:relative;overflow:hidden;}
+.togo-mission-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;}
+.togo-mission-card:nth-child(1)::before{background:var(--blue);}
+.togo-mission-card:nth-child(2)::before{background:var(--green);}
+.togo-mission-card:hover{box-shadow:0 8px 32px rgba(0,0,0,0.08);}
+.togo-mission-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.togo-mission-flag{font-size:1.4rem;}
+.togo-mission-date{font-family:'Fraunces',serif;font-size:0.8rem;font-weight:700;color:var(--gray);}
+.togo-mission-card h4{font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;margin-bottom:8px;}
+.togo-mission-card p{font-size:0.83rem;color:var(--gray);line-height:1.7;font-weight:300;}
+.togo-mission-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.togo-mission-tag{padding:4px 12px;border-radius:100px;background:var(--light);font-size:0.72rem;font-weight:600;color:var(--dark);}
+.togo-visual{display:flex;flex-direction:column;gap:16px;}
+.togo-big-stat{background:var(--dark);border-radius:20px;padding:40px;text-align:center;}
+.togo-big-stat h2{font-family:'Fraunces',serif;font-size:4rem;font-weight:900;color:var(--green);letter-spacing:-0.03em;line-height:1;margin-bottom:8px;}
+.togo-big-stat p{font-size:0.85rem;color:rgba(255,255,255,0.5);font-weight:300;}
+.togo-cvav{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;gap:14px;align-items:center;}
+.togo-cvav-icon{font-size:2rem;flex-shrink:0;}
+.togo-cvav h5{font-family:'Fraunces',serif;font-weight:700;font-size:0.92rem;margin-bottom:4px;}
+.togo-cvav p{font-size:0.78rem;color:var(--gray);font-weight:300;line-height:1.55;}
+.togo-cr{background:rgba(66,173,239,0.06);border:1px solid rgba(66,173,239,0.2);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px;}
+.togo-cr p{font-size:0.8rem;color:var(--dark);font-weight:500;}
+.togo-cr span{font-size:1rem;}
+
+/* ── ACTION 5 : NUMÉRIQUE & INSERTION ── */
+.projets-section{padding:100px 0;border-bottom:1px solid var(--border);}
+.projets-inner{}
+.projets-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:20px;}
+.projets-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.projet-card{border:1px solid var(--border);border-radius:18px;padding:32px 26px;transition:all 0.3s;position:relative;overflow:hidden;}
+.projet-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,0.08);}
+.projet-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.projet-icon{font-size:2rem;}
+.projet-status{padding:4px 12px;border-radius:100px;font-size:0.7rem;font-weight:700;}
+.projet-card h3{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;margin-bottom:10px;letter-spacing:-0.01em;}
+.projet-card p{font-size:0.83rem;color:var(--gray);line-height:1.7;font-weight:300;}
+.projet-card ul{margin-top:14px;display:flex;flex-direction:column;gap:6px;}
+.projet-card ul li{font-size:0.8rem;color:var(--gray);display:flex;align-items:flex-start;gap:8px;font-weight:300;}
+.projet-card ul li::before{content:'→';color:var(--blue);font-weight:700;flex-shrink:0;}
+
+/* ── BROCANTE ── */
+.brocante-section{padding:80px 0;background:var(--yellow);}
+.brocante-inner{display:flex;align-items:center;justify-content:space-between;gap:48px;flex-wrap:wrap;}
+.brocante-left h2{font-family:'Fraunces',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:900;color:var(--dark);line-height:1.05;letter-spacing:-0.02em;margin-bottom:12px;}
+.brocante-left p{font-size:0.95rem;color:rgba(0,0,0,0.6);font-weight:300;line-height:1.75;max-width:480px;}
+.brocante-right{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.brocante-detail{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.08);border-radius:10px;padding:12px 18px;}
+.brocante-detail span{font-size:1rem;}
+.brocante-detail p{font-size:0.85rem;font-weight:600;color:var(--dark);}
+.btn-dark{padding:14px 32px;border-radius:100px;background:var(--dark);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.92rem;border:none;cursor:pointer;transition:all 0.3s;margin-top:8px;}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2);}
+
+/* ── CTA ── */
+.cta-section{background:var(--dark);padding:100px 48px;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:800px;height:400px;border-radius:50%;background:radial-gradient(ellipse,rgba(125,194,67,0.08) 0%,transparent 70%);}
+.cta-inner{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+.cta-inner h2{font-family:'Fraunces',serif;font-size:clamp(2.4rem,4vw,3.8rem);font-weight:900;color:var(--white);margin-bottom:16px;letter-spacing:-0.02em;}
+.cta-inner p{font-size:1rem;color:rgba(255,255,255,0.5);line-height:1.75;margin-bottom:40px;font-weight:300;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:100px;background:var(--green);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.92rem;border:none;cursor:pointer;transition:all 0.3s;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(125,194,67,0.35);}
+.btn-outline{padding:14px 28px;border-radius:100px;background:transparent;color:var(--white);font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.92rem;border:1.5px solid rgba(255,255,255,0.2);cursor:pointer;transition:all 0.2s;}
+.btn-outline:hover{border-color:rgba(255,255,255,0.6);}
+
+/* FOOTER */
+footer{background:#080808;padding:80px 48px 32px;border-top:1px solid rgba(255,255,255,0.06);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-brand p{font-size:0.85rem;color:rgba(255,255,255,0.35);line-height:1.8;max-width:260px;font-weight:300;margin-top:14px;}
+.footer-social{display:flex;gap:10px;margin-top:24px;}
+.social-btn{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.9rem;cursor:pointer;transition:all 0.2s;}
+.social-btn:hover{background:rgba(255,255,255,0.12);}
+.footer-col h5{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:20px;}
+.footer-col a{display:block;font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:12px;transition:color 0.2s;font-weight:300;}
+.footer-col a:hover{color:var(--white);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:0.78rem;color:rgba(255,255,255,0.25);font-weight:300;}
+.footer-palette{display:flex;gap:6px;}
+.footer-palette span{width:8px;height:8px;border-radius:50%;}
+
+.reveal{opacity:1;transform:none;transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:1024px){
+  nav{padding:0 24px;}
+  .maraudes-inner,.asile-inner,.fle-inner,.togo-action-inner{grid-template-columns:1fr;gap:48px;}
+  .projets-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .page-header-inner,.section-inner{padding-left:20px;padding-right:20px;}
+  .maraudes-section,.asile-section,.fle-section,.togo-action-section,.projets-section,.brocante-section{padding:80px 0;}
+  .maraudes-visual{grid-template-columns:1fr;}
+  .maraudecard.big{grid-column:auto;}
+  .asile-stat-grid{grid-template-columns:1fr 1fr;}
+  .projets-grid{grid-template-columns:1fr;}
+  .filter-nav-inner{padding:0 20px;}
+  .footer-top{grid-template-columns:1fr;}
+  footer{padding:60px 20px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-dots"><span></span><span></span><span></span><span></span></div>
+    IMPACT Together
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="association.html">L'association</a></li>
+    <li><a href="actions.html" class="active">Nos actions</a></li>
+    <li><a href="impacteduc.html">ImpactEduc</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="rejoindre.html"><button class="btn-nav-ghost">Rejoindre</button></a>
+    <a href="don.html"><button class="btn-nav-primary">Faire un don ♥</button></a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="page-header-noise"></div>
+  <div class="page-header-inner">
+    <div class="page-eyebrow"><span></span>Sur le terrain, chaque semaine</div>
+    <h1 class="page-h1">Ce que nous<br>faisons <em>concrètement.</em></h1>
+    <p class="page-header-desc">Des maraudes aux cours de FLE, du soutien aux demandeurs d'asile aux missions humanitaires au Togo — voici les actions portées chaque semaine par les 19 membres d'IMPACT Together.</p>
+    <div class="header-pills">
+      <div class="header-pill"><div class="dot" style="background:var(--blue)"></div>Maraudes chaque vendredi</div>
+      <div class="header-pill"><div class="dot" style="background:var(--pink)"></div>Soutien demandeurs d'asile</div>
+      <div class="header-pill"><div class="dot" style="background:var(--yellow)"></div>Cours de FLE · Meaux</div>
+      <div class="header-pill"><div class="dot" style="background:var(--green)"></div>Missions Togo · Lomé</div>
+      <div class="header-pill"><div class="dot" style="background:var(--purple)"></div>Inclusion numérique</div>
+    </div>
+  </div>
+</header>
+
+<!-- FILTER NAV -->
+<div class="filter-nav">
+  <div class="filter-nav-inner">
+    <button class="filter-btn active" onclick="scrollTo('#maraudes')">🚶 Maraudes</button>
+    <button class="filter-btn" onclick="scrollTo('#asile')">⚖️ Demandeurs d'asile</button>
+    <button class="filter-btn" onclick="scrollTo('#fle')">📖 Cours de FLE</button>
+    <button class="filter-btn" onclick="scrollTo('#togo')">🇹🇬 Mission Togo</button>
+    <button class="filter-btn" onclick="scrollTo('#projets')">💻 Projets en cours</button>
+    <button class="filter-btn" onclick="scrollTo('#brocante')">🛍️ Brocante solidaire</button>
+  </div>
+</div>
+
+<!-- ── MARAUDES ── -->
+<section class="maraudes-section" id="maraudes">
+  <div class="section-inner">
+    <div class="maraudes-inner">
+      <div class="maraudes-text reveal">
+        <div class="section-tag blue">Action principale</div>
+        <h2 class="section-h2">Maraudes<br><em>solidaires</em></h2>
+        <p class="section-p">Chaque vendredi, les bénévoles d'IMPACT Together sillonnent la région parisienne pour distribuer repas chauds, vêtements et produits d'hygiène aux personnes sans-abri. Une action régulière, concrète, qui a déjà touché plus de 5 000 bénéficiaires.</p>
+        <div class="maraudes-details">
+          <div class="detail-row">
+            <span class="detail-icon">📅</span>
+            <div class="detail-text"><h5>Tous les vendredis</h5><p>2 maraudes par mois minimum, renforcées en hiver selon les besoins.</p></div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">📍</span>
+            <div class="detail-text"><h5>Île-de-France</h5><p>Nanterre, Paris, Neuilly-sur-Marne et alentours selon les besoins identifiés.</p></div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">🤝</span>
+            <div class="detail-text"><h5>Partenariats en cours</h5><p>Recherche active d'entreprises locales pour pérenniser les dons alimentaires et financiers.</p></div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">📊</span>
+            <div class="detail-text"><h5>5 000+ bénéficiaires</h5><p>Touchés depuis la création de l'association en 2024.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="maraudes-visual reveal">
+        <div class="maraudecard big" style="background:var(--dark);color:var(--white)">
+          <span class="mc-icon">🍲</span>
+          <div>
+            <h4>Distribution de repas faits maison</h4>
+            <p>Lors de notre maraude de fin décembre, du tieb préparé par une maman bénévole a été distribué aux personnes dans la rue. Un geste simple, un impact immense.</p>
+          </div>
+        </div>
+        <div class="maraudecard" style="background:rgba(66,173,239,0.08);border:1px solid rgba(66,173,239,0.2)">
+          <span class="mc-icon">🧥</span>
+          <h4>Vêtements & couvertures</h4>
+          <p>Collecte auprès des membres, redistribution lors des maraudes hivernales.</p>
+        </div>
+        <div class="maraudecard" style="background:rgba(125,194,67,0.08);border:1px solid rgba(125,194,67,0.2)">
+          <span class="mc-icon">🧴</span>
+          <h4>Produits d'hygiène</h4>
+          <p>Kits d'hygiène distribués systématiquement lors de chaque maraude.</p>
+        </div>
+        <div class="maraudecard" style="background:rgba(245,200,66,0.08);border:1px solid rgba(245,200,66,0.2)">
+          <span class="mc-icon">☕</span>
+          <h4>Boissons chaudes</h4>
+          <p>Café, thé et chocolat chaud distribués en hiver pour réchauffer et créer du lien.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEMANDEURS D'ASILE ── -->
+<section class="asile-section" id="asile">
+  <div class="section-inner">
+    <div class="asile-inner">
+      <div class="asile-stat-grid reveal">
+        <div class="asile-stat">
+          <h3 style="color:var(--pink)">20+</h3>
+          <p>Demandeurs d'asile accompagnés dans leurs démarches administratives</p>
+        </div>
+        <div class="asile-stat">
+          <h3 style="color:var(--blue)">3</h3>
+          <p>Domaines d'accompagnement : administratif, logement, emploi</p>
+        </div>
+        <div class="asile-stat" style="grid-column:1/3">
+          <h3 style="color:var(--green)">100%</h3>
+          <p>Bénévoles — tout notre accompagnement est gratuit et porté par des membres engagés</p>
+        </div>
+      </div>
+      <div class="asile-text reveal">
+        <div class="section-tag pink">Action solidaire</div>
+        <h2 class="section-h2" style="color:var(--white)">Soutien aux<br><em style="color:var(--pink)">demandeurs d'asile</em></h2>
+        <p class="section-p">IMPACT Together accompagne les personnes en demande d'asile dans leurs démarches administratives, les aide à s'orienter vers les bons organismes et les soutient dans leur intégration.</p>
+        <div class="asile-steps">
+          <div class="asile-step">
+            <span class="asile-step-num">01</span>
+            <span class="asile-step-icon">📋</span>
+            <div><h5>Démarches de demande d'asile</h5><p>Accompagnement dans les démarches administratives auprès de l'OFPRA et autres organismes compétents.</p></div>
+          </div>
+          <div class="asile-step">
+            <span class="asile-step-num">02</span>
+            <span class="asile-step-icon">🏠</span>
+            <div><h5>Accès au logement</h5><p>Conseils et mise en relation pour l'accès à un hébergement stable et digne.</p></div>
+          </div>
+          <div class="asile-step">
+            <span class="asile-step-num">03</span>
+            <span class="asile-step-icon">💼</span>
+            <div><h5>Insertion professionnelle</h5><p>Aide à la recherche d'emploi, orientation vers Pôle Emploi et partenaires locaux.</p></div>
+          </div>
+          <div class="asile-step">
+            <span class="asile-step-num">04</span>
+            <span class="asile-step-icon">⚖️</span>
+            <div><h5>Sensibilisation aux droits</h5><p>Information sur leurs droits fondamentaux et mise en relation avec des organismes juridiques.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FLE ── -->
+<section class="fle-section" id="fle">
+  <div class="section-inner">
+    <div class="fle-inner">
+      <div class="reveal">
+        <div class="section-tag yellow">Éducation & intégration</div>
+        <h2 class="section-h2">Cours de <em>FLE</em><br>Français Langue Étrangère</h2>
+        <p class="section-p" style="margin-bottom:28px;max-width:460px">IMPACT Together propose des cours de Français Langue Étrangère pour les personnes non francophones — 100% en ligne.</p>
+        <div class="fle-quote">
+          <p>"Apprendre le français, c'est ouvrir une porte vers l'emploi, le logement, l'intégration. C'est l'une des actions les plus impactantes que nous menons."</p>
+          <span>— L'équipe IMPACT Together</span>
+        </div>
+      </div>
+      <div class="fle-info-cards reveal">
+        <div class="fle-card">
+          <div class="fle-card-icon" style="background:rgba(245,200,66,0.1)">💻</div>
+          <div>
+            <h4>Cours en ligne</h4>
+            <p>Sessions organisées en visioconférence par les membres de l'association, accessibles depuis partout en France.</p>
+          </div>
+        </div>
+        <div class="fle-card">
+          <div class="fle-card-icon" style="background:rgba(66,173,239,0.1)">📍</div>
+          <div>
+            <h4>Cours en ligne · Accessibles partout</h4>
+            <p>Les cours de FLE se déroulent entièrement en ligne. Accessibles depuis toute la France, sans déplacement.</p>
+          </div>
+        </div>
+        <div class="fle-card">
+          <div class="fle-card-icon" style="background:rgba(125,194,67,0.1)">👥</div>
+          <div>
+            <h4>Profil des bénéficiaires</h4>
+            <p>Personnes non francophones en cours d'intégration : demandeurs d'asile, réfugiés, migrants récemment arrivés.</p>
+          </div>
+        </div>
+        <div class="fle-card">
+          <div class="fle-card-icon" style="background:rgba(240,90,142,0.1)">🎯</div>
+          <div>
+            <h4>Objectif : étendre les cours</h4>
+            <p>Développement de cours de soutien scolaire en complément — reporté à 2026 faute de local et de financement. ImpactEduc prendra le relai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOGO ── -->
+<section class="togo-action-section" id="togo">
+  <div class="section-inner">
+    <div class="togo-action-inner">
+      <div class="reveal">
+        <div class="section-tag green">International</div>
+        <h2 class="section-h2">Missions<br>humanitaires<br>à <em>Lomé, Togo</em></h2>
+        <p class="section-p" style="margin-bottom:8px;max-width:480px">En 2024 et 2025, IMPACT Together a mené deux missions humanitaires à Lomé auprès de la fraternité CVAV — des semaines intenses d'animations, d'éducation et de solidarité.</p>
+        <div class="togo-missions">
+          <div class="togo-mission-card">
+            <div class="togo-mission-header">
+              <span class="togo-mission-flag">🇹🇬</span>
+              <span class="togo-mission-date">Août 2024 · Mission 1</span>
+            </div>
+            <h4>Première mission à Lomé</h4>
+            <p>Une semaine avec les jeunes de la fraternité CVAV : animations éducatives et festives, distribution de matériel scolaire. Découverte du terrain et des réalités locales.</p>
+            <div class="togo-mission-tags">
+              <span class="togo-mission-tag">Animations</span>
+              <span class="togo-mission-tag">Matériel scolaire</span>
+              <span class="togo-mission-tag">Fraternité CVAV</span>
+            </div>
+          </div>
+          <div class="togo-mission-card">
+            <div class="togo-mission-header">
+              <span class="togo-mission-flag">🇹🇬</span>
+              <span class="togo-mission-date">Février 2025 · Mission 2</span>
+            </div>
+            <h4>Retour à Lomé — approfondissement</h4>
+            <p>Deuxième mission avec un objectif renforcé : consolider le partenariat avec les orphelinats locaux et structurer un accompagnement dans la durée.</p>
+            <div class="togo-mission-tags">
+              <span class="togo-mission-tag">Orphelinats</span>
+              <span class="togo-mission-tag">Partenariat long terme</span>
+              <span class="togo-mission-tag">Activités ludiques</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="togo-visual reveal">
+        <div class="togo-big-stat">
+          <h2>2</h2>
+          <p>Missions humanitaires documentées à Lomé, Togo</p>
+          <p style="margin-top:8px;font-size:0.75rem;color:rgba(255,255,255,0.3)">Août 2024 · Février 2025</p>
+        </div>
+        <div class="togo-cvav">
+          <span class="togo-cvav-icon">⛪</span>
+          <div>
+            <h5>Fraternité CVAV · Lomé</h5>
+            <p>Partenaire local de nos missions humanitaires. Objectif : nouer un partenariat durable pour l'accompagnement des orphelinats.</p>
+          </div>
+        </div>
+        <div class="togo-cr">
+          <span>📋</span>
+          <p>Comptes rendus détaillés des deux missions disponibles sur demande auprès de l'association.</p>
+        </div>
+        <div style="background:rgba(125,194,67,0.08);border:1px solid rgba(125,194,67,0.2);border-radius:12px;padding:16px 18px;">
+          <p style="font-size:0.8rem;color:var(--dark);font-weight:500;">🎯 Prochain objectif : organiser une 3e mission humanitaire en Afrique avec un accompagnement renforcé des orphelinats.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJETS EN COURS ── -->
+<section class="projets-section" id="projets">
+  <div class="section-inner">
+    <div class="projets-header reveal">
+      <div>
+        <div class="section-tag purple">Projets en développement</div>
+        <h2 class="section-h2">Ce qui arrive<br><em>bientôt</em></h2>
+      </div>
+      <p style="color:var(--gray);font-size:0.88rem;max-width:280px;text-align:right;line-height:1.7;font-weight:300">Des projets concrets en cours de structuration pour amplifier notre impact.</p>
+    </div>
+    <div class="projets-grid">
+      <div class="projet-card reveal">
+        <div class="projet-card-top">
+          <span class="projet-icon">🎓</span>
+          <span class="projet-status" style="background:rgba(139,92,246,0.1);color:var(--purple)">En développement</span>
+        </div>
+        <h3>ImpactEduc</h3>
+        <p>Plateforme numérique de mise en relation entre bénévoles qualifiés et personnes ayant besoin d'accompagnement scolaire ou administratif.</p>
+        <ul>
+          <li>Soutien scolaire du primaire au supérieur</li>
+          <li>Aide aux démarches CAF, logement, emploi</li>
+          <li>Tableau de bord bénévole et messagerie</li>
+          <li>100% gratuit pour les bénéficiaires</li>
+        </ul>
+      </div>
+      <div class="projet-card reveal">
+        <div class="projet-card-top">
+          <span class="projet-icon">💻</span>
+          <span class="projet-status" style="background:rgba(66,173,239,0.1);color:var(--blue)">En cours</span>
+        </div>
+        <h3>Ateliers numériques</h3>
+        <p>Participation à des appels à projets pour équiper l'association et lutter contre l'exclusion numérique des bénéficiaires.</p>
+        <ul>
+          <li>Accès aux outils digitaux pour les sans-abri</li>
+          <li>Formation aux démarches en ligne</li>
+          <li>Équipement informatique pour les cours FLE</li>
+        </ul>
+      </div>
+      <div class="projet-card reveal">
+        <div class="projet-card-top">
+          <span class="projet-icon">🤝</span>
+          <span class="projet-status" style="background:rgba(125,194,67,0.1);color:var(--green)">En cours</span>
+        </div>
+        <h3>Insertion des jeunes</h3>
+        <p>Dispositif d'aide à l'insertion sociale et professionnelle pour les étudiants et jeunes en situation de précarité.</p>
+        <ul>
+          <li>Espaces de soutien moral et éducatif</li>
+          <li>Aide matérielle pour les étudiants précaires</li>
+          <li>Mise en relation avec des employeurs partenaires</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BROCANTE ── -->
+<section class="brocante-section" id="brocante">
+  <div class="section-inner">
+    <div class="brocante-inner">
+      <div class="brocante-left reveal">
+        <h2>Brocante solidaire<br>Nanterre 2025</h2>
+        <p>Le 21 juin 2025, IMPACT Together a participé à une brocante solidaire à Nanterre pour récolter des fonds et financer ses actions terrain. Une journée festive et engagée, au cœur de la ville où l'association a vu le jour.</p>
+      </div>
+      <div class="brocante-right reveal">
+        <div class="brocante-detail">
+          <span>📅</span><p>21 juin 2025</p>
+        </div>
+        <div class="brocante-detail">
+          <span>📍</span><p>Nanterre, Île-de-France</p>
+        </div>
+        <div class="brocante-detail">
+          <span>💰</span><p>Collecte de fonds pour les actions terrain</p>
+        </div>
+        <div class="brocante-detail">
+          <span>♻️</span><p>Vente d'objets collectés auprès des membres</p>
+        </div>
+        <a href="don.html"><button class="btn-dark">Soutenir nos prochaines actions →</button></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Envie de participer<br>à une maraude ?</h2>
+    <p>Nos maraudes ont lieu chaque vendredi. Rejoins l'équipe IMPACT Together pour une soirée ou de façon régulière — chaque présence compte.</p>
+    <div class="cta-btns">
+      <a href="rejoindre.html"><button class="btn-primary">Rejoindre une maraude →</button></a>
+      <a href="don.html"><button class="btn-outline">♥ Faire un don</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-brand" style="color:var(--white)">
+        <div class="nav-logo-dots"><span></span><span></span><span></span><span></span></div>
+        IMPACT Together
+      </a>
+      <p>International Movement for Promoting Advancement in Community & Teaching. Association loi 1901 · Neuilly-sur-Marne.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/impact.together_?igsh=MXUzanJ1eWs4N3F0MQ%3D%3D&utm_source=qr" target="_blank"><div class="social-btn">📸</div></a>
+        <a href="https://www.tiktok.com/@impactogether?_r=1&_t=ZN-94Y0cF2udxm" target="_blank"><div class="social-btn">🎵</div></a>
+        <a href="https://www.facebook.com/profile.php?id=61560367240075" target="_blank"><div class="social-btn">📘</div></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>L'association</h5>
+      <a href="association.html">Qui sommes-nous</a>
+      <a href="association.html#valeurs">Nos valeurs</a>
+      <a href="association.html#equipe">L'équipe</a>
+      <a href="association.html#international">Action internationale</a>
+    </div>
+    <div class="footer-col">
+      <h5>Agir</h5>
+      <a href="rejoindre.html">Devenir bénévole</a>
+      <a href="don.html">Faire un don</a>
+      <a href="impacteduc.html">ImpactEduc</a>
+      <a href="contact.html">Partenariats</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="/cdn-cgi/l/email-protection#accfc3c2d8cdcfd8ecc5c1dccdcfd881d8c3cbc9d8c4c9de82cade"><span class="__cf_email__" data-cfemail="71121e1f0510120531181c011012055c051e1614051914035f1703">[email&#160;protected]</span></a>
+      <a href="contact.html">Nous contacter</a>
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique RGPD</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 IMPACT Together · Association loi 1901 · Tous droits réservés</p>
+    <div class="footer-palette">
+      <span style="background:var(--blue)"></span><span style="background:var(--yellow)"></span>
+      <span style="background:var(--green)"></span><span style="background:var(--pink)"></span>
+      <span style="background:var(--purple)"></span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);});
+  
+  // Filter nav active state on scroll
+  const sections = ['maraudes','asile','fle','togo','projets','brocante'];
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  window.addEventListener('scroll',()=>{
+    let current = '';
+    sections.forEach(id=>{
+      const el = document.getElementById(id);
+      if(el && el.getBoundingClientRect().top < 200) current = id;
+    });
+    filterBtns.forEach((btn,i)=>{
+      btn.classList.toggle('active', sections[i] === current || (current === '' && i === 0));
+    });
+  });
+
+  function scrollTo(hash) {
+    const el = document.querySelector(hash);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  }
+
+  const observer=new Intersection

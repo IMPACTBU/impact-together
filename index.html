@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IMPACT Together — Association solidaire qui lutte contre la précarité, favorise l'éducation et soutient les communautés fragiles.">
+<title>IMPACT Together — Solidarité, Éducation, Action</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root {
+  --blue:    #42ADEF;
+  --yellow:  #F5C842;
+  --green:   #7DC243;
+  --pink:    #F05A8E;
+  --purple:  #8B5CF6;
+  --dark:    #0D0D0D;
+  --mid:     #1F1F1F;
+  --gray:    #6B7280;
+  --light:   #F5F4F0;
+  --white:   #FFFFFF;
+  --border:  rgba(0,0,0,0.08);
+  --nav-h:   72px;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.06); }
+
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.25rem;
+  letter-spacing: -0.01em; color: var(--dark);
+}
+.nav-logo-dots {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+  width: 22px; height: 22px;
+}
+.nav-logo-dots span {
+  width: 9px; height: 9px; border-radius: 50%;
+  display: block;
+}
+.nav-logo-dots span:nth-child(1) { background: var(--blue); }
+.nav-logo-dots span:nth-child(2) { background: var(--yellow); }
+.nav-logo-dots span:nth-child(3) { background: var(--pink); }
+.nav-logo-dots span:nth-child(4) { background: var(--green); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.88rem; font-weight: 500; color: var(--gray);
+  transition: color 0.2s; letter-spacing: 0.01em;
+}
+.nav-links a:hover { color: var(--dark); }
+.nav-links a.active { color: var(--dark); font-weight: 600; }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.btn-nav-ghost {
+  padding: 9px 20px; border-radius: 100px;
+  border: 1.5px solid var(--border); background: transparent;
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+  color: var(--dark); cursor: pointer; transition: all 0.2s;
+}
+.btn-nav-ghost:hover { border-color: var(--dark); }
+.btn-nav-primary {
+  padding: 9px 22px; border-radius: 100px;
+  background: var(--dark); color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+  border: none; cursor: pointer; transition: all 0.25s;
+}
+.btn-nav-primary:hover { background: var(--blue); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding-top: var(--nav-h);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--light);
+}
+
+.hero-bg-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fraunces', serif;
+  font-size: clamp(140px, 22vw, 320px);
+  font-weight: 900;
+  color: rgba(0,0,0,0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+  z-index: 0;
+}
+
+.hero-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 80px 48px 60px;
+  gap: 60px;
+  position: relative; z-index: 1;
+  max-width: 1400px; margin: 0 auto; width: 100%;
+}
+
+.hero-left { }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+.hero-eyebrow span {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gray);
+}
+
+.hero-h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3.2rem, 6vw, 6rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+}
+.hero-h1 .accent {
+  font-style: italic; color: var(--blue);
+}
+.hero-h1 .line2 {
+  display: block;
+}
+
+.hero-desc {
+  font-size: 1.05rem; color: var(--gray); line-height: 1.75;
+  max-width: 440px; margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.hero-ctas {
+  display: flex; gap: 14px; flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 100px;
+  background: var(--dark); color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.92rem;
+  transition: all 0.3s; border: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--blue); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(66,173,239,0.35); }
+.btn-primary .arrow { transition: transform 0.2s; }
+.btn-primary:hover .arrow { transform: translateX(4px); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 100px;
+  background: transparent; color: var(--dark);
+  font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.92rem;
+  border: 1.5px solid rgba(0,0,0,0.15); transition: all 0.2s; cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--dark); }
+
+/* Hero right — carte visuelle */
+.hero-right {
+  position: relative;
+}
+
+.hero-card-main {
+  background: var(--dark);
+  border-radius: 24px;
+  padding: 40px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.hero-card-main::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(66,173,239,0.25) 0%, transparent 70%);
+}
+.hero-card-label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  margin-bottom: 24px;
+}
+.hero-card-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px;
+}
+.hero-stat-item h3 {
+  font-family: 'Fraunces', serif; font-size: 2.8rem; font-weight: 900;
+  line-height: 1; margin-bottom: 4px;
+}
+.hero-stat-item p { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+.hero-stat-item h3.c-blue { color: var(--blue); }
+.hero-stat-item h3.c-yellow { color: var(--yellow); }
+.hero-stat-item h3.c-green { color: var(--green); }
+.hero-stat-item h3.c-pink { color: var(--pink); }
+
+.hero-card-actions-list { display: flex; flex-direction: column; gap: 10px; }
+.hero-action-row {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.06); border-radius: 12px; padding: 12px 16px;
+}
+.hero-action-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.hero-action-row span { font-size: 0.83rem; color: rgba(255,255,255,0.75); font-weight: 400; }
+
+/* Floating badges */
+.float-badge {
+  position: absolute;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  display: flex; align-items: center; gap: 10px;
+  animation: float 4s ease-in-out infinite;
+}
+.float-badge-1 { top: -20px; right: -20px; animation-delay: 0s; }
+.float-badge-2 { bottom: -20px; left: -20px; animation-delay: 1.5s; }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-badge-icon { font-size: 1.3rem; }
+.float-badge-text h6 { font-size: 0.78rem; font-weight: 700; color: var(--dark); }
+.float-badge-text p { font-size: 0.68rem; color: var(--gray); }
+
+/* Hero bottom ticker */
+.hero-ticker {
+  background: var(--dark); padding: 18px 0;
+  overflow: hidden; position: relative; z-index: 1;
+}
+.ticker-track {
+  display: flex; gap: 0;
+  animation: ticker 25s linear infinite;
+  width: max-content;
+}
+.ticker-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 32px; white-space: nowrap;
+  font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.5);
+  letter-spacing: 0.03em;
+}
+.ticker-item .dot { width: 6px; height: 6px; border-radius: 50%; }
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION : MISSION ── */
+.mission-section {
+  padding: 120px 48px;
+  max-width: 1400px; margin: 0 auto;
+}
+.mission-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+}
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gray);
+  margin-bottom: 20px;
+}
+.section-tag::before {
+  content: ''; width: 24px; height: 2px;
+}
+.section-tag.blue::before { background: var(--blue); }
+.section-tag.green::before { background: var(--green); }
+.section-tag.pink::before { background: var(--pink); }
+.section-tag.yellow::before { background: var(--yellow); }
+.section-tag.purple::before { background: var(--purple); }
+
+.section-h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -0.02em; margin-bottom: 20px;
+}
+.section-h2 em { font-style: italic; color: var(--blue); }
+
+.section-p {
+  font-size: 1rem; color: var(--gray); line-height: 1.8;
+  font-weight: 300; max-width: 480px;
+}
+
+.mission-values {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  border-radius: 20px; overflow: hidden;
+}
+.mission-value {
+  padding: 36px 32px;
+  background: var(--light);
+  transition: background 0.3s;
+  cursor: default;
+}
+.mission-value:hover { background: var(--dark); }
+.mission-value:hover h4, .mission-value:hover p { color: rgba(255,255,255,0.8); }
+.mission-value:hover .value-icon-wrap { background: rgba(255,255,255,0.1); }
+.value-icon-wrap {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--white); display: flex; align-items: center;
+  justify-content: center; font-size: 1.2rem; margin-bottom: 16px;
+  transition: background 0.3s;
+}
+.mission-value h4 {
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.05rem;
+  margin-bottom: 8px; transition: color 0.3s; letter-spacing: -0.01em;
+}
+.mission-value p { font-size: 0.82rem; color: var(--gray); line-height: 1.65; transition: color 0.3s; font-weight: 300; }
+
+/* ── SECTION : ACTIONS ── */
+.actions-section {
+  background: var(--dark);
+  padding: 120px 48px;
+}
+.actions-inner { max-width: 1400px; margin: 0 auto; }
+.actions-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 64px; flex-wrap: wrap; gap: 24px;
+}
+.actions-header .section-h2 { color: var(--white); margin-bottom: 0; }
+.actions-header .section-tag { color: rgba(255,255,255,0.4); }
+.actions-header .section-tag.green::before { background: var(--green); }
+.see-all {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.5);
+  transition: color 0.2s;
+}
+.see-all:hover { color: var(--white); }
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+.action-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px; padding: 36px;
+  transition: all 0.3s; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.action-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+.action-card.featured {
+  grid-column: 1; grid-row: 1 / 3;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 48px;
+  background: linear-gradient(160deg, rgba(66,173,239,0.15) 0%, rgba(66,173,239,0.04) 100%);
+  border-color: rgba(66,173,239,0.2);
+  min-height: 360px;
+}
+.action-card-num {
+  font-family: 'Fraunces', serif; font-size: 5rem; font-weight: 900;
+  color: rgba(255,255,255,0.05); line-height: 1;
+  position: absolute; top: 20px; right: 24px;
+}
+.action-emoji { font-size: 2.2rem; margin-bottom: 20px; display: block; }
+.action-card h3 {
+  font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700;
+  color: var(--white); margin-bottom: 10px; letter-spacing: -0.01em;
+}
+.action-card.featured h3 { font-size: 1.9rem; margin-bottom: 14px; }
+.action-card p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; font-weight: 300; }
+.action-card.featured p { font-size: 0.95rem; max-width: 360px; }
+.action-tag {
+  display: inline-block; margin-top: 20px;
+  padding: 5px 14px; border-radius: 100px; font-size: 0.72rem; font-weight: 600;
+}
+
+/* ── SECTION : IMPACTEDUC ── */
+.educ-section {
+  padding: 120px 48px;
+  background: var(--light);
+}
+.educ-inner { max-width: 1400px; margin: 0 auto; }
+.educ-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  margin-top: 64px;
+}
+.educ-features { display: flex; flex-direction: column; gap: 24px; }
+.educ-feat {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 24px; border-radius: 16px; background: var(--white);
+  border: 1px solid var(--border); transition: all 0.3s;
+}
+.educ-feat:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.06); transform: translateX(6px); }
+.educ-feat-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+}
+.educ-feat h4 {
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 0.98rem;
+  margin-bottom: 5px; letter-spacing: -0.01em;
+}
+.educ-feat p { font-size: 0.82rem; color: var(--gray); line-height: 1.65; font-weight: 300; }
+
+.educ-visual {
+  background: var(--dark); border-radius: 24px; padding: 8px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.15);
+}
+.educ-visual-header {
+  background: rgba(255,255,255,0.05); border-radius: 18px 18px 0 0;
+  padding: 14px 20px; display: flex; align-items: center; gap: 10px;
+}
+.educ-visual-dots { display: flex; gap: 6px; }
+.educ-visual-dot { width: 10px; height: 10px; border-radius: 50%; }
+.educ-visual-body { padding: 24px; }
+.educ-stat-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px;
+}
+.educ-stat-box {
+  background: rgba(255,255,255,0.06); border-radius: 12px; padding: 16px;
+  text-align: center;
+}
+.educ-stat-box .num {
+  font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 900;
+  display: block; line-height: 1; margin-bottom: 4px;
+}
+.educ-stat-box .lbl { font-size: 0.68rem; color: rgba(255,255,255,0.4); }
+.educ-profile-list { display: flex; flex-direction: column; gap: 8px; }
+.educ-profile-row {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px 14px;
+}
+.educ-profile-av {
+  width: 32px; height: 32px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0;
+}
+.educ-profile-info h6 { font-size: 0.8rem; font-weight: 600; color: var(--white); margin-bottom: 1px; }
+.educ-profile-info p { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+.educ-profile-badge {
+  margin-left: auto; padding: 3px 9px; border-radius: 6px; font-size: 0.68rem; font-weight: 600;
+}
+
+/* ── SECTION : CHIFFRES ── */
+.numbers-section { padding: 100px 48px; }
+.numbers-inner { max-width: 1400px; margin: 0 auto; }
+.numbers-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+  margin-top: 64px;
+}
+.number-item {
+  padding: 52px 40px; border-right: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.number-item:last-child { border-right: none; }
+.number-item:hover { background: var(--light); }
+.number-item h3 {
+  font-family: 'Fraunces', serif; font-size: 3.8rem; font-weight: 900;
+  letter-spacing: -0.03em; line-height: 1; margin-bottom: 10px;
+}
+.number-item p { font-size: 0.88rem; color: var(--gray); font-weight: 300; line-height: 1.6; }
+
+/* ── SECTION : JOIN ── */
+.join-section {
+  background: var(--dark); padding: 120px 48px;
+  position: relative; overflow: hidden;
+}
+.join-section::before {
+  content: '';
+  position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 400px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(66,173,239,0.08) 0%, transparent 70%);
+}
+.join-inner { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+.join-inner .section-h2 { color: var(--white); font-size: clamp(2.8rem, 5vw, 5rem); margin-bottom: 20px; }
+.join-inner .section-p { color: rgba(255,255,255,0.5); margin: 0 auto 52px; max-width: 520px; }
+.join-cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left;
+}
+.join-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px; padding: 28px; transition: all 0.3s;
+}
+.join-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-6px); }
+.join-card-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+.join-card h4 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.join-card p { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.65; font-weight: 300; }
+.join-ctas { display: flex; gap: 14px; justify-content: center; margin-top: 48px; flex-wrap: wrap; }
+.btn-light {
+  padding: 14px 32px; border-radius: 100px;
+  background: var(--white); color: var(--dark);
+  font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.92rem;
+  border: none; cursor: pointer; transition: all 0.3s;
+}
+.btn-light:hover { background: var(--blue); color: var(--white); transform: translateY(-2px); }
+.btn-outline-light {
+  padding: 14px 32px; border-radius: 100px;
+  background: transparent; color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.92rem;
+  border: 1.5px solid rgba(255,255,255,0.2); cursor: pointer; transition: all 0.2s;
+}
+.btn-outline-light:hover { border-color: rgba(255,255,255,0.6); }
+
+/* ── FOOTER ── */
+footer {
+  background: #080808; padding: 80px 48px 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px;
+}
+.footer-brand .nav-brand { margin-bottom: 16px; color: var(--white); }
+.footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.35); line-height: 1.8; max-width: 260px; font-weight: 300; }
+.footer-social { display: flex; gap: 10px; margin-top: 24px; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+}
+.social-btn:hover { background: rgba(255,255,255,0.12); }
+.footer-col h5 {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+}
+.footer-col a {
+  display: block; font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  margin-bottom: 12px; transition: color 0.2s; font-weight: 300;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.06);
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.25); font-weight: 300; }
+.footer-palette { display: flex; gap: 6px; }
+.footer-palette span { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 1; transform: none;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 0 24px; }
+  .nav-links { gap: 24px; }
+  .hero-main, .mission-inner, .educ-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero-right { display: none; }
+  .actions-grid { grid-template-columns: 1fr 1fr; }
+  .action-card.featured { grid-column: 1 / 3; grid-row: auto; }
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .number-item:nth-child(2) { border-right: none; }
+  .number-item:nth-child(3) { border-right: 1px solid var(--border); border-top: 1px solid var(--border); }
+  .number-item:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+  .join-cards { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-main { padding: 40px 20px; }
+  section, .mission-section, .actions-section, .educ-section, .numbers-section, .join-section { padding: 80px 20px; }
+  .actions-grid { grid-template-columns: 1fr; }
+  .action-card.featured { grid-column: auto; }
+  .numbers-grid { grid-template-columns: 1fr 1fr; }
+  .join-cards { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  footer { padding: 60px 20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-dots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    IMPACT Together
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="association.html">L'association</a></li>
+    <li><a href="actions.html">Nos actions</a></li>
+    <li><a href="impacteduc.html">ImpactEduc</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="rejoindre.html"><button class="btn-nav-ghost">Rejoindre</button></a>
+    <a href="don.html"><button class="btn-nav-primary">Faire un don ♥</button></a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg-text">IMPACT</div>
+
+  <div class="hero-main">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot"></div>
+        <span>Association loi 1901 · Île-de-France</span>
+      </div>
+      <h1 class="hero-h1">
+        Ensemble,<br>
+        <span class="line2">faisons <span class="accent">impact.</span></span>
+      </h1>
+      <p class="hero-desc">
+        International Movement for Promoting Advancement in Community & Teaching. 
+        Nous luttons contre la précarité, favorisons l'accès à l'éducation et soutenons ceux qui en ont le plus besoin.
+      </p>
+      <div class="hero-ctas">
+        <a href="actions.html"><button class="btn-primary">Découvrir nos actions <span class="arrow">→</span></button></a>
+        <a href="don.html"><button class="btn-secondary">♥ Soutenir l'asso</button></a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="float-badge float-badge-1">
+        <div class="float-badge-icon">✅</div>
+        <div class="float-badge-text">
+          <h6>Maraude réussie</h6>
+          <p>32 personnes aidées ce soir</p>
+        </div>
+      </div>
+      <div class="hero-card-main">
+        <div class="hero-card-label">Notre impact en chiffres</div>
+        <div class="hero-card-stats">
+          <div class="hero-stat-item">
+            <h3 class="c-blue">2+</h3>
+            <p>Années d'action solidaire</p>
+          </div>
+          <div class="hero-stat-item">
+            <h3 class="c-yellow">100+</h3>
+            <p>Personnes aidées</p>
+          </div>
+          <div class="hero-stat-item">
+            <h3 class="c-green">0€</h3>
+            <p>De frais administratifs</p>
+          </div>
+          <div class="hero-stat-item">
+            <h3 class="c-pink">100%</h3>
+            <p>Sur le terrain</p>
+          </div>
+        </div>
+        <div class="hero-card-actions-list">
+          <div class="hero-action-row">
+            <div class="hero-action-dot" style="background:var(--blue)"></div>
+            <span>Maraudes & distribution de repas</span>
+          </div>
+          <div class="hero-action-row">
+            <div class="hero-action-dot" style="background:var(--green)"></div>
+            <span>Collecte & redistribution de vêtements</span>
+          </div>
+          <div class="hero-action-row">
+            <div class="hero-action-dot" style="background:var(--yellow)"></div>
+            <span>ImpactEduc — soutien scolaire & admin</span>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge float-badge-2">
+        <div class="float-badge-icon">🎓</div>
+        <div class="float-badge-text">
+          <h6>ImpactEduc</h6>
+          <p>Bientôt disponible</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticker -->
+  <div class="hero-ticker">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="dot" style="background:var(--blue)"></span>Maraudes solidaires</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--yellow)"></span>Distribution de repas</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--green)"></span>Collecte de vêtements</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--pink)"></span>Soutien scolaire</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--purple)"></span>Aide administrative</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--blue)"></span>Brocante solidaire</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--yellow)"></span>ImpactEduc</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--green)"></span>Ensemble on va plus loin</div>
+      <!-- Duplicate for infinite loop -->
+      <div class="ticker-item"><span class="dot" style="background:var(--blue)"></span>Maraudes solidaires</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--yellow)"></span>Distribution de repas</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--green)"></span>Collecte de vêtements</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--pink)"></span>Soutien scolaire</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--purple)"></span>Aide administrative</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--blue)"></span>Brocante solidaire</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--yellow)"></span>ImpactEduc</div>
+      <div class="ticker-item"><span class="dot" style="background:var(--green)"></span>Ensemble on va plus loin</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MISSION ── -->
+<section class="mission-section">
+  <div class="mission-inner">
+    <div class="reveal">
+      <div class="section-tag blue">Notre mission</div>
+      <h2 class="section-h2">Solidarité,<br><em>dignité</em>,<br>action.</h2>
+      <p class="section-p" style="margin-top: 20px;">
+        IMPACT Together agit au quotidien pour ceux qui en ont le plus besoin. 
+        Des maraudes hivernales aux projets éducatifs, chaque action est portée 
+        par des bénévoles engagés, animés par les mêmes valeurs.
+      </p>
+      <div style="margin-top: 36px;">
+        <a href="association.html"><button class="btn-primary">Notre histoire <span class="arrow">→</span></button></a>
+      </div>
+    </div>
+    <div class="mission-values reveal">
+      <div class="mission-value">
+        <div class="value-icon-wrap">🤝</div>
+        <h4>Solidarité</h4>
+        <p>Personne ne devrait être laissé de côté. Nous agissons ensemble.</p>
+      </div>
+      <div class="mission-value">
+        <div class="value-icon-wrap">🌟</div>
+        <h4>Dignité</h4>
+        <p>Chaque personne mérite respect et bienveillance, sans condition.</p>
+      </div>
+      <div class="mission-value">
+        <div class="value-icon-wrap">🎯</div>
+        <h4>Responsabilité</h4>
+        <p>Transparence totale sur chaque euro collecté et chaque action menée.</p>
+      </div>
+      <div class="mission-value">
+        <div class="value-icon-wrap">🔥</div>
+        <h4>Engagement</h4>
+        <p>Ce sont les individus engagés qui changent le monde, ensemble.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACTIONS ── -->
+<section class="actions-section">
+  <div class="actions-inner">
+    <div class="actions-header">
+      <div>
+        <div class="section-tag green">Sur le terrain</div>
+        <h2 class="section-h2" style="color:var(--white)">Nos actions</h2>
+      </div>
+      <a href="actions.html" class="see-all">Voir toutes nos actions →</a>
+    </div>
+    <div class="actions-grid">
+      <div class="action-card featured reveal">
+        <div class="action-card-num">01</div>
+        <span class="action-emoji">🚶</span>
+        <h3>Maraudes solidaires</h3>
+        <p>Nous organisons régulièrement des maraudes pour venir en aide aux personnes en situation de précarité. Distribution de nourriture, boissons chaudes, vêtements et couvertures — particulièrement en hiver pour répondre aux besoins urgents.</p>
+        <span class="action-tag" style="background:rgba(66,173,239,0.15);color:var(--blue)">Action phare</span>
+      </div>
+      <div class="action-card reveal">
+        <div class="action-card-num">02</div>
+        <span class="action-emoji">🍲</span>
+        <h3>Distribution de repas</h3>
+        <p>Des repas faits maison, préparés avec amour par nos bénévoles.</p>
+        <span class="action-tag" style="background:rgba(245,200,66,0.12);color:var(--yellow)">Terrain</span>
+      </div>
+      <div class="action-card reveal">
+        <div class="action-card-num">03</div>
+        <span class="action-emoji">🧥</span>
+        <h3>Collecte de vêtements</h3>
+        <p>Collecte et redistribution de vêtements lors des maraudes.</p>
+        <span class="action-tag" style="background:rgba(125,194,67,0.12);color:var(--green)">Solidarité</span>
+      </div>
+      <div class="action-card reveal">
+        <div class="action-card-num">04</div>
+        <span class="action-emoji">🛍️</span>
+        <h3>Brocante solidaire</h3>
+        <p>Actions de collecte de fonds pour financer nos projets.</p>
+        <span class="action-tag" style="background:rgba(240,90,142,0.12);color:var(--pink)">Financement</span>
+      </div>
+      <div class="action-card reveal">
+        <div class="action-card-num">05</div>
+        <span class="action-emoji">📚</span>
+        <h3>Projets éducatifs</h3>
+        <p>Soutien scolaire et accompagnement des jeunes via ImpactEduc.</p>
+        <span class="action-tag" style="background:rgba(139,92,246,0.12);color:var(--purple)">En cours</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACTEDUC ── -->
+<section class="educ-section">
+  <div class="educ-inner">
+    <div class="reveal" style="text-align:center; max-width: 680px; margin: 0 auto;">
+      <div class="section-tag purple" style="justify-content:center">ImpactEduc</div>
+      <h2 class="section-h2">La plateforme qui <em>connecte</em> et accompagne</h2>
+      <p class="section-p" style="margin: 0 auto;">Bénévoles, étudiants et personnes en besoin d'accompagnement — scolaire et administratif — réunis sur une seule plateforme.</p>
+    </div>
+    <div class="educ-grid">
+      <div class="educ-features reveal">
+        <div class="educ-feat">
+          <div class="educ-feat-icon" style="background:#EBF6FF">📖</div>
+          <div>
+            <h4>Soutien scolaire</h4>
+            <p>Mise en relation entre bénévoles qualifiés et élèves en difficulté, du primaire au supérieur.</p>
+          </div>
+        </div>
+        <div class="educ-feat">
+          <div class="educ-feat-icon" style="background:#FFF0F6">🗂️</div>
+          <div>
+            <h4>Soutien administratif</h4>
+            <p>Aide aux démarches CAF, logement, emploi, santé pour les personnes isolées ou fragiles.</p>
+          </div>
+        </div>
+        <div class="educ-feat">
+          <div class="educ-feat-icon" style="background:#F0FAE8">👥</div>
+          <div>
+            <h4>Espace bénévole</h4>
+            <p>Tableau de bord personnel, suivi des missions et gestion des disponibilités.</p>
+          </div>
+        </div>
+        <div class="educ-feat">
+          <div class="educ-feat-icon" style="background:#F3EEFF">🔗</div>
+          <div>
+            <h4>Mise en relation instantanée</h4>
+            <p>Algorithme de matching entre bénévoles et personnes en besoin, par compétence et localisation.</p>
+          </div>
+        </div>
+        <a href="impacteduc.html">
+          <button class="btn-primary" style="margin-top:8px">Découvrir ImpactEduc <span class="arrow">→</span></button>
+        </a>
+      </div>
+      <div class="educ-visual reveal">
+        <div class="educ-visual-header">
+          <div class="educ-visual-dots">
+            <div class="educ-visual-dot" style="background:var(--pink)"></div>
+            <div class="educ-visual-dot" style="background:var(--yellow)"></div>
+            <div class="educ-visual-dot" style="background:var(--green)"></div>
+          </div>
+          <span style="font-size:0.73rem;color:rgba(255,255,255,0.3);margin-left:10px">ImpactEduc · Dashboard</span>
+        </div>
+        <div class="educ-visual-body">
+          <div class="educ-stat-row">
+            <div class="educ-stat-box">
+              <span class="num" style="color:var(--blue)">47</span>
+              <span class="lbl">Bénévoles</span>
+            </div>
+            <div class="educ-stat-box">
+              <span class="num" style="color:var(--green)">83</span>
+              <span class="lbl">Missions</span>
+            </div>
+            <div class="educ-stat-box">
+              <span class="num" style="color:var(--pink)">12</span>
+              <span class="lbl">En attente</span>
+            </div>
+          </div>
+          <p style="font-size:0.7rem;color:rgba(255,255,255,0.3);margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase">Bénévoles actifs</p>
+          <div class="educ-profile-list">
+            <div class="educ-profile-row">
+              <div class="educ-profile-av" style="background:rgba(66,173,239,0.2)">👩‍🎓</div>
+              <div class="educ-profile-info"><h6>Sarah M.</h6><p>Mathématiques · Lycée</p></div>
+              <span class="educ-profile-badge" style="background:rgba(125,194,67,0.15);color:var(--green)">Dispo</span>
+            </div>
+            <div class="educ-profile-row">
+              <div class="educ-profile-av" style="background:rgba(245,200,66,0.2)">👨‍💼</div>
+              <div class="educ-profile-info"><h6>Karim B.</h6><p>Aide administrative</p></div>
+              <span class="educ-profile-badge" style="background:rgba(66,173,239,0.15);color:var(--blue)">En ligne</span>
+            </div>
+            <div class="educ-profile-row">
+              <div class="educ-profile-av" style="background:rgba(240,90,142,0.2)">👩‍💻</div>
+              <div class="educ-profile-info"><h6>Amina T.</h6><p>Français · Collège</p></div>
+              <span class="educ-profile-badge" style="background:rgba(125,194,67,0.15);color:var(--green)">Dispo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHIFFRES ── -->
+<section class="numbers-section">
+  <div class="numbers-inner">
+    <div class="reveal" style="text-align:center; max-width:600px; margin: 0 auto 0;">
+      <div class="section-tag pink" style="justify-content:center">Notre impact</div>
+      <h2 class="section-h2">Des chiffres<br>qui parlent</h2>
+    </div>
+    <div class="numbers-grid reveal">
+      <div class="number-item">
+        <h3 style="color:var(--blue)">2+</h3>
+        <p>Années d'action solidaire en Île-de-France</p>
+      </div>
+      <div class="number-item">
+        <h3 style="color:var(--green)">100+</h3>
+        <p>Personnes aidées lors de nos maraudes</p>
+      </div>
+      <div class="number-item">
+        <h3 style="color:var(--yellow)">5</h3>
+        <p>Types d'actions menées sur le terrain</p>
+      </div>
+      <div class="number-item">
+        <h3 style="color:var(--pink)">0€</h3>
+        <p>De frais administratifs — 100% sur le terrain</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── JOIN ── -->
+<section class="join-section">
+  <div class="join-inner">
+    <div class="section-tag" style="color:rgba(255,255,255,0.4);justify-content:center">
+      <span style="display:inline-block;width:24px;height:2px;background:var(--yellow);margin-right:8px;vertical-align:middle"></span>
+      Rejoindre IMPACT
+    </div>
+    <h2 class="section-h2">Ensemble,<br>on va plus loin.</h2>
+    <p class="section-p">Il y a une place pour toi dans l'aventure IMPACT. Bénévole, tuteur, partenaire — chaque engagement compte.</p>
+    <div class="join-cards reveal">
+      <div class="join-card">
+        <span class="join-card-icon">🤲</span>
+        <h4>Bénévole terrain</h4>
+        <p>Participe aux maraudes, distributions et actions solidaires de l'association.</p>
+      </div>
+      <div class="join-card">
+        <span class="join-card-icon">📚</span>
+        <h4>Tuteur ImpactEduc</h4>
+        <p>Partage tes compétences avec des jeunes qui ont besoin d'accompagnement.</p>
+      </div>
+      <div class="join-card">
+        <span class="join-card-icon">🤝</span>
+        <h4>Partenaire</h4>
+        <p>Associations, entreprises, institutions — construisons ensemble.</p>
+      </div>
+    </div>
+    <div class="join-ctas">
+      <a href="rejoindre.html"><button class="btn-light">Nous rejoindre →</button></a>
+      <a href="don.html"><button class="btn-outline-light">♥ Faire un don</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-brand" style="color:var(--white)">
+        <div class="nav-logo-dots">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        IMPACT Together
+      </div>
+      <p>International Movement for Promoting Advancement in Community & Teaching. Association loi 1901.</p>
+      <div class="footer-social">
+        <div class="social-btn">📘</div>
+        <div class="social-btn">📸</div>
+        
+        <div class="social-btn">🎵</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>L'association</h5>
+      <a href="association.html">Qui sommes-nous</a>
+      <a href="association.html#valeurs">Nos valeurs</a>
+      <a href="association.html#equipe">L'équipe</a>
+      <a href="association.html#statuts">Statuts</a>
+    </div>
+    <div class="footer-col">
+      <h5>Agir</h5>
+      <a href="rejoindre.html">Devenir bénévole</a>
+      <a href="don.html">Faire un don</a>
+      <a href="impacteduc.html">ImpactEduc</a>
+      <a href="contact.html">Partenariats</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="/cdn-cgi/l/email-protection#52313d3c26333126123b3f223331267f263d3537263a37207c3420"><span class="__cf_email__" data-cfemail="fe9d91908a9f9d8abe97938e9f9d8ad38a91999b8a969b8cd0988c">[email&#160;protected]</span></a>
+      <a href="contact.html">Nous contacter</a>
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 IMPACT Together · Association loi 1901 · Tous droits réservés</p>
+    <div class="footer-palette">
+      <span style="background:var(--blue)"></span>
+      <span style="background:var(--yellow)"></span>
+      <span style="background:var(--green)"></span>
+      <span style="background:var(--pink)"></span>
+      <span style="background:var(--purple)"></span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.classList

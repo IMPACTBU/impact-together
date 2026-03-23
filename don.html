@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Soutenez IMPACT Together — chaque don finance directement nos maraudes, nos missions au Togo et nos cours de FLE.">
+<title>Faire un Don — IMPACT Together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#42ADEF;--yellow:#F5C842;--green:#7DC243;--pink:#F05A8E;--purple:#8B5CF6;
+  --dark:#0D0D0D;--gray:#6B7280;--light:#F5F4F0;--white:#FFFFFF;
+  --border:rgba(0,0,0,0.08);--nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:box-shadow 0.3s;}
+nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,0.06);}
+.nav-brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:var(--dark);}
+.nav-logo-dots{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:22px;height:22px;}
+.nav-logo-dots span{width:9px;height:9px;border-radius:50%;display:block;}
+.nav-logo-dots span:nth-child(1){background:var(--blue);}
+.nav-logo-dots span:nth-child(2){background:var(--yellow);}
+.nav-logo-dots span:nth-child(3){background:var(--pink);}
+.nav-logo-dots span:nth-child(4){background:var(--green);}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none;}
+.nav-links a{font-size:0.88rem;font-weight:500;color:var(--gray);transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--dark);font-weight:600;}
+.nav-actions{display:flex;align-items:center;gap:12px;}
+.btn-nav-ghost{padding:9px 20px;border-radius:100px;border:1.5px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;color:var(--dark);cursor:pointer;transition:all 0.2s;}
+.btn-nav-ghost:hover{border-color:var(--dark);}
+.btn-nav-primary{padding:9px 22px;border-radius:100px;background:var(--dark);color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;border:none;cursor:pointer;transition:all 0.25s;}
+.btn-nav-primary:hover{background:var(--blue);}
+
+/* HERO */
+.hero{padding-top:var(--nav-h);background:var(--dark);position:relative;overflow:hidden;}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(240,90,142,0.1) 0%,transparent 55%),radial-gradient(ellipse at 75% 20%,rgba(66,173,239,0.08) 0%,transparent 45%);}
+.hero-inner{max-width:1400px;margin:0 auto;padding:80px 48px 0;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;position:relative;z-index:1;}
+.hero-text{padding-bottom:80px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+.hero-eyebrow span{display:inline-block;width:24px;height:2px;background:var(--pink);}
+.hero-h1{font-family:'Fraunces',serif;font-size:clamp(3rem,5.5vw,5.5rem);font-weight:900;line-height:0.95;letter-spacing:-0.03em;color:var(--white);margin-bottom:24px;}
+.hero-h1 em{font-style:italic;color:var(--pink);}
+.hero-desc{font-size:1rem;color:rgba(255,255,255,0.5);line-height:1.8;font-weight:300;max-width:440px;margin-bottom:36px;}
+.hero-impact-line{display:flex;gap:32px;flex-wrap:wrap;}
+.impact-mini{display:flex;flex-direction:column;}
+.impact-mini h3{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--white);letter-spacing:-0.02em;}
+.impact-mini p{font-size:0.75rem;color:rgba(255,255,255,0.4);font-weight:300;margin-top:2px;}
+
+/* DON CARD */
+.don-card-wrap{padding-bottom:0;display:flex;align-items:flex-end;}
+.don-card{background:var(--white);border-radius:24px 24px 0 0;padding:40px;width:100%;box-shadow:0 -20px 60px rgba(0,0,0,0.3);}
+.don-card-title{font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;margin-bottom:6px;}
+.don-card-sub{font-size:0.82rem;color:var(--gray);margin-bottom:28px;font-weight:300;}
+.don-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.don-btn{padding:14px 8px;border-radius:12px;border:1.5px solid var(--border);background:var(--white);font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;color:var(--dark);cursor:pointer;transition:all 0.2s;text-align:center;}
+.don-btn:hover,.don-btn.active{background:var(--dark);color:var(--white);border-color:var(--dark);}
+.don-btn .impact-label{display:block;font-size:0.67rem;font-weight:400;opacity:0.6;margin-top:3px;line-height:1.3;}
+.don-custom{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;color:var(--dark);margin-bottom:20px;outline:none;transition:border-color 0.2s;}
+.don-custom:focus{border-color:var(--pink);}
+.don-submit{width:100%;padding:16px;border-radius:100px;background:var(--pink);color:var(--white);font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all 0.3s;}
+.don-submit:hover{background:#d4457a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(240,90,142,0.35);}
+.don-secure{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:0.75rem;color:var(--gray);}
+
+/* IMPACT SECTION */
+.impact-section{padding:100px 48px;background:var(--light);}
+.impact-inner{max-width:1400px;margin:0 auto;}
+.impact-header{text-align:center;margin-bottom:64px;}
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);margin-bottom:20px;}
+.section-tag::before{content:'';width:24px;height:2px;}
+.section-tag.pink::before{background:var(--pink);}
+.section-tag.blue::before{background:var(--blue);}
+.section-tag.green::before{background:var(--green);}
+.section-h2{font-family:'Fraunces',serif;font-size:clamp(2.2rem,3.5vw,3rem);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:16px;}
+.section-h2 em{font-style:italic;color:var(--pink);}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.impact-card{background:var(--white);border-radius:20px;padding:36px 28px;border:1px solid var(--border);transition:all 0.3s;position:relative;overflow:hidden;}
+.impact-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;transform:scaleX(0);transition:transform 0.3s;transform-origin:left;}
+.impact-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,0.08);}
+.impact-card:hover::after{transform:scaleX(1);}
+.impact-card:nth-child(1)::after{background:var(--blue);}
+.impact-card:nth-child(2)::after{background:var(--yellow);}
+.impact-card:nth-child(3)::after{background:var(--green);}
+.impact-card:nth-child(4)::after{background:var(--pink);}
+.impact-card:nth-child(5)::after{background:var(--purple);}
+.impact-card:nth-child(6)::after{background:var(--blue);}
+.impact-amount{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;letter-spacing:-0.02em;margin-bottom:8px;}
+.impact-card h4{font-size:0.9rem;font-weight:600;margin-bottom:8px;}
+.impact-card p{font-size:0.82rem;color:var(--gray);line-height:1.7;font-weight:300;}
+
+/* TRANSPARENCE */
+.transparence-section{padding:100px 48px;}
+.transparence-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.transparence-text .section-h2{margin-bottom:20px;}
+.transparence-text p{font-size:0.95rem;color:var(--gray);line-height:1.8;font-weight:300;margin-bottom:16px;}
+.transparence-chart{background:var(--dark);border-radius:24px;padding:40px;}
+.chart-title{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:28px;}
+.chart-bar-wrap{display:flex;flex-direction:column;gap:18px;}
+.chart-bar{display:flex;flex-direction:column;gap:8px;}
+.chart-bar-label{display:flex;justify-content:space-between;align-items:center;}
+.chart-bar-label span{font-size:0.82rem;color:rgba(255,255,255,0.65);font-weight:400;}
+.chart-bar-label strong{font-family:'Fraunces',serif;font-size:0.9rem;font-weight:700;color:var(--white);}
+.chart-bar-track{height:8px;background:rgba(255,255,255,0.08);border-radius:100px;overflow:hidden;}
+.chart-bar-fill{height:100%;border-radius:100px;transition:width 1.2s ease;}
+.chart-total{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;}
+.chart-total span{font-size:0.8rem;color:rgba(255,255,255,0.4);}
+.chart-total strong{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--white);font-weight:700;}
+
+/* AUTRES FAÇONS */
+.autres-section{background:var(--light);padding:100px 48px;}
+.autres-inner{max-width:1400px;margin:0 auto;}
+.autres-header{margin-bottom:52px;}
+.autres-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.autre-card{background:var(--white);border-radius:20px;padding:32px 26px;border:1px solid var(--border);transition:all 0.3s;}
+.autre-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.08);}
+.autre-icon{font-size:2rem;margin-bottom:16px;display:block;}
+.autre-card h3{font-family:'Fraunces',serif;font-weight:700;font-size:1.05rem;margin-bottom:8px;}
+.autre-card p{font-size:0.82rem;color:var(--gray);line-height:1.7;font-weight:300;margin-bottom:20px;}
+.btn-autre{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:100px;border:1.5px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;color:var(--dark);cursor:pointer;transition:all 0.2s;}
+.btn-autre:hover{background:var(--dark);color:var(--white);border-color:var(--dark);}
+
+/* FAQ */
+.faq-section{padding:100px 48px;border-top:1px solid var(--border);}
+.faq-inner{max-width:800px;margin:0 auto;}
+.faq-header{text-align:center;margin-bottom:52px;}
+.faq-list{display:flex;flex-direction:column;gap:0;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{width:100%;padding:20px 0;display:flex;justify-content:space-between;align-items:center;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;color:var(--dark);text-align:left;gap:16px;}
+.faq-q .faq-arrow{font-size:0.8rem;color:var(--gray);transition:transform 0.3s;flex-shrink:0;}
+.faq-q.open .faq-arrow{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.faq-a p{padding:0 0 20px;font-size:0.88rem;color:var(--gray);line-height:1.8;font-weight:300;}
+
+/* CTA FINAL */
+.cta-section{background:var(--pink);padding:100px 48px;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'♥';font-size:320px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:rgba(0,0,0,0.06);pointer-events:none;line-height:1;}
+.cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto;}
+.cta-inner h2{font-family:'Fraunces',serif;font-size:clamp(2.4rem,4vw,3.6rem);font-weight:900;color:var(--white);margin-bottom:16px;letter-spacing:-0.02em;}
+.cta-inner p{font-size:1rem;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:40px;font-weight:300;}
+.btn-white{padding:14px 36px;border-radius:100px;background:var(--white);color:var(--pink);font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:all 0.3s;}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.15);}
+
+footer{background:#080808;padding:80px 48px 32px;border-top:1px solid rgba(255,255,255,0.06);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-brand p{font-size:0.85rem;color:rgba(255,255,255,0.35);line-height:1.8;max-width:260px;font-weight:300;margin-top:14px;}
+.footer-social{display:flex;gap:10px;margin-top:24px;}
+.social-btn{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.9rem;cursor:pointer;transition:all 0.2s;}
+.social-btn:hover{background:rgba(255,255,255,0.12);}
+.footer-col h5{font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:20px;}
+.footer-col a{display:block;font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:12px;transition:color 0.2s;font-weight:300;}
+.footer-col a:hover{color:var(--white);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:0.78rem;color:rgba(255,255,255,0.25);font-weight:300;}
+.footer-palette{display:flex;gap:6px;}
+.footer-palette span{width:8px;height:8px;border-radius:50%;}
+
+.reveal{opacity:1;transform:none;transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:1024px){
+  nav{padding:0 24px;}
+  .hero-inner,.transparence-inner{grid-template-columns:1fr;gap:48px;}
+  .hero-inner{padding-bottom:0;}
+  .impact-grid,.autres-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hero-inner{padding:60px 20px 0;}
+  .impact-section,.transparence-section,.autres-section,.faq-section,.cta-section{padding:80px 20px;}
+  .impact-grid,.autres-grid{grid-template-columns:1fr;}
+  .don-amounts{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  footer{padding:60px 20px 24px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-dots"><span></span><span></span><span></span><span></span></div>
+    IMPACT Together
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="association.html">L'association</a></li>
+    <li><a href="actions.html">Nos actions</a></li>
+    <li><a href="impacteduc.html">ImpactEduc</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="rejoindre.html"><button class="btn-nav-ghost">Rejoindre</button></a>
+    <a href="don.html"><button class="btn-nav-primary">Faire un don ♥</button></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow"><span></span>Soutenez nos actions</div>
+      <h1 class="hero-h1">Chaque euro<br>compte.<br><em>Vraiment.</em></h1>
+      <p class="hero-desc">100% de vos dons financent directement les maraudes, les missions au Togo et les cours de FLE. Pas de frais de siège, pas de salaires — uniquement du terrain.</p>
+      <div class="hero-impact-line">
+        <div class="impact-mini"><h3 style="color:var(--pink)">3 000€</h3><p>levés depuis 2024</p></div>
+        <div class="impact-mini"><h3 style="color:var(--yellow)">5 000+</h3><p>bénéficiaires touchés</p></div>
+        <div class="impact-mini"><h3 style="color:var(--green)">100€</h3><p>levés par mois en moyenne</p></div>
+      </div>
+    </div>
+    <div class="don-card-wrap">
+      <div class="don-card">
+        <div class="don-card-title">Je fais un don</div>
+        <div class="don-card-sub">Montant libre — vous choisissez sur HelloAsso</div>
+        <div style="background:var(--light);border-radius:14px;padding:18px;margin-bottom:20px;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray);">✓ <span>Montant entièrement libre</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray);">✓ <span>Paiement 100% sécurisé</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray);">✓ <span>Reçu fiscal automatique</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray);">✓ <span>100% reversé au terrain</span></div>
+          </div>
+        </div>
+        <a href="https://www.helloasso.com/associations/international-movement-for-promoting-advancement-in-community-and-teaching/formulaires/1" target="_blank" style="display:block;">
+          <button class="don-submit">♥ Faire un don maintenant</button>
+        </a>
+        <div class="don-secure">🔒 Paiement sécurisé via HelloAsso · Reçu fiscal disponible</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT DES DONS -->
+<section class="impact-section" id="impact">
+  <div class="impact-inner">
+    <div class="impact-header reveal">
+      <div class="section-tag pink">Transparence totale</div>
+      <h2 class="section-h2">Votre don <em>en action</em></h2>
+      <p style="font-size:0.95rem;color:var(--gray);max-width:500px;margin:0 auto;line-height:1.8;font-weight:300">Voici concrètement ce que finance chaque montant. 100% des dons vont directement aux actions terrain.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="impact-amount" style="color:var(--blue)">5€</div>
+        <h4>Un kit d'hygiène</h4>
+        <p>Savon, déodorant, brosse à dents et dentifrice pour une personne sans-abri lors d'une maraude.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-amount" style="color:var(--yellow)">10€</div>
+        <h4>Un repas chaud</h4>
+        <p>Repas complet préparé et distribué lors d'une maraude un vendredi soir en région parisienne.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-amount" style="color:var(--green)">20€</div>
+        <h4>Couverture & vêtements</h4>
+        <p>Une couverture thermique et des vêtements chauds pour faire face à l'hiver pour une personne dans le besoin.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-amount" style="color:var(--pink)">50€</div>
+        <h4>Une maraude complète</h4>
+        <p>Financement d'une maraude : repas, produits d'hygiène, vêtements et transport pour 2 bénévoles.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-amount" style="color:var(--purple)">100€</div>
+        <h4>Un mois de cours FLE</h4>
+        <p>Matériel pédagogique et frais de déplacement pour nos cours de Français Langue Étrangère à Meaux.</p>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-amount" style="color:var(--blue)">500€</div>
+        <h4>Mission Togo — participation</h4>
+        <p>Contribution partielle au financement d'une mission humanitaire à Lomé : transport, hébergement, matériel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPARENCE -->
+<section class="transparence-section" id="transparence">
+  <div class="transparence-inner">
+    <div class="transparence-text reveal">
+      <div class="section-tag blue">Nos finances</div>
+      <h2 class="section-h2">Une association<br><em>100% transparente</em></h2>
+      <p>Depuis notre création en 2024, l'association IMPACT Together a levé plus de 3 000€ grâce à vos dons et à nos événements solidaires. Chaque centime est tracé et reversé aux actions terrain.</p>
+      <p>Nous ne disposons d'aucun salarié, d'aucun local loué, d'aucun frais de siège. Tous nos bénévoles agissent sur leur temps libre et à leurs frais. Vos dons ne servent qu'à une seule chose : aider.</p>
+      <p>Notre trésorière Nisrine Bassou gère les comptes avec rigueur. Un rapport d'activité complet est disponible sur demande.</p>
+      <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+        <a href="contact.html"><button style="padding:12px 24px;border-radius:100px;border:1.5px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s;">Demander le rapport d'activité</button></a>
+      </div>
+    </div>
+    <div class="transparence-chart reveal" id="transparenceChart">
+      <div class="chart-title">Répartition des dépenses 2024–2025</div>
+      <div class="chart-bar-wrap">
+        <div class="chart-bar">
+          <div class="chart-bar-label"><span>🚶 Maraudes (repas, hygiène, transport)</span><strong>55%</strong></div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:0%;background:var(--blue)" data-width="55%"></div></div>
+        </div>
+        <div class="chart-bar">
+          <div class="chart-bar-label"><span>🇹🇬 Missions internationales Togo</span><strong>30%</strong></div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:0%;background:var(--green)" data-width="30%"></div></div>
+        </div>
+        <div class="chart-bar">
+          <div class="chart-bar-label"><span>📖 Cours FLE & matériel éducatif</span><strong>10%</strong></div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:0%;background:var(--yellow)" data-width="10%"></div></div>
+        </div>
+        <div class="chart-bar">
+          <div class="chart-bar-label"><span>📋 Frais administratifs</span><strong>5%</strong></div>
+          <div class="chart-bar-track"><div class="chart-bar-fill" style="width:0%;background:var(--pink)" data-width="5%"></div></div>
+        </div>
+      </div>
+      <div class="chart-total">
+        <span>Total levé depuis 2024</span>
+        <strong>3 000€+</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTRES FAÇONS -->
+<section class="autres-section">
+  <div class="autres-inner">
+    <div class="autres-header reveal">
+      <div class="section-tag green">Au-delà du don en ligne</div>
+      <h2 class="section-h2">D'autres façons<br>de <em>nous soutenir</em></h2>
+    </div>
+    <div class="autres-grid">
+      <div class="autre-card reveal">
+        <span class="autre-icon">🥫</span>
+        <h3>Don alimentaire</h3>
+        <p>Denrées non périssables, conserves, boissons, produits d'hygiène — tout ce que vous souhaitez nous remettre directement lors d'une maraude ou d'un rendez-vous.</p>
+        <a href="contact.html"><button class="btn-autre">Nous contacter →</button></a>
+      </div>
+      <div class="autre-card reveal">
+        <span class="autre-icon">🧥</span>
+        <h3>Don de vêtements</h3>
+        <p>Manteaux, pulls, couvertures, chaussures en bon état. Déposez-les lors d'une maraude ou organisez une collecte dans votre entourage pour nous la remettre.</p>
+        <a href="contact.html"><button class="btn-autre">Nous contacter →</button></a>
+      </div>
+      <div class="autre-card reveal">
+        <span class="autre-icon">🤝</span>
+        <h3>Partenariat entreprise</h3>
+        <p>Votre entreprise souhaite soutenir IMPACT Together ? Mécénat, don en nature, bénévolat de compétences — discutons ensemble d'un partenariat sur mesure.</p>
+        <a href="contact.html"><button class="btn-autre">Devenir partenaire →</button></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header reveal">
+      <div class="section-tag pink" style="justify-content:center">Questions fréquentes</div>
+      <h2 class="section-h2" style="text-align:center">Tout ce que vous<br>voulez <em>savoir</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Mon don est-il déductible des impôts ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a"><p>En tant qu'association loi 1901 reconnue d'intérêt général, IMPACT Together peut délivrer des reçus fiscaux permettant une déduction fiscale de 66% du montant du don, dans la limite de 20% du revenu imposable. Contactez-nous pour en savoir plus sur votre situation.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Comment sont utilisés mes dons concrètement ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a"><p>100% de vos dons vont directement aux actions terrain : maraudes (repas, hygiène, transport), missions humanitaires au Togo, cours de FLE et matériel éducatif. Nous n'avons ni salarié ni local loué. Notre rapport d'activité complet est disponible sur demande.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Le paiement en ligne est-il sécurisé ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a"><p>Oui. Nous utilisons HelloAsso, la plateforme de référence pour les associations françaises, qui garantit des transactions sécurisées par SSL. Vos coordonnées bancaires ne sont jamais stockées sur nos serveurs.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Puis-je faire un don régulier ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a"><p>Oui ! Un don mensuel régulier nous aide à planifier nos actions sur le long terme et à stabiliser notre budget. Vous pouvez mettre fin à votre don mensuel à tout moment, sans justification.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Comment obtenir un reçu fiscal ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a"><p>Un reçu fiscal vous est automatiquement envoyé par e-mail après chaque don via HelloAsso. Si vous ne le recevez pas, contactez-nous à <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="44272b2a30252730042d293425273069302b2321302c21366a2236">[email&#160;protected]</a> en indiquant la date et le montant de votre don.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Puis-je faire un don en espèces ou par chèque ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a"><p>Oui. Pour un don en espèces ou par chèque (à l'ordre d'IMPACT Together), contactez-nous directement via le formulaire de contact ou par e-mail. Nous vous indiquerons comment procéder.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Merci pour<br>votre générosité.</h2>
+    <p>Grâce à vous, nous continuons chaque vendredi. Chaque don, grand ou petit, fait une vraie différence dans la vie de personnes en difficulté.</p>
+    <button class="btn-white" onclick="window.scrollTo({top:0,behavior:'smooth'})">♥ Faire un don maintenant</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-brand" style="color:var(--white)">
+        <div class="nav-logo-dots"><span></span><span></span><span></span><span></span></div>
+        IMPACT Together
+      </a>
+      <p>International Movement for Promoting Advancement in Community & Teaching. Association loi 1901 · Neuilly-sur-Marne.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/impact.together_?igsh=MXUzanJ1eWs4N3F0MQ%3D%3D&utm_source=qr" target="_blank"><div class="social-btn">📸</div></a>
+        <a href="https://www.tiktok.com/@impactogether?_r=1&_t=ZN-94Y0cF2udxm" target="_blank"><div class="social-btn">🎵</div></a>
+        <a href="https://www.facebook.com/profile.php?id=61560367240075" target="_blank"><div class="social-btn">📘</div></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>L'association</h5>
+      <a href="association.html">Qui sommes-nous</a>
+      <a href="association.html#valeurs">Nos valeurs</a>
+      <a href="association.html#equipe">L'équipe</a>
+      <a href="association.html#international">Action internationale</a>
+    </div>
+    <div class="footer-col">
+      <h5>Agir</h5>
+      <a href="rejoindre.html">Devenir bénévole</a>
+      <a href="don.html">Faire un don</a>
+      <a href="impacteduc.html">ImpactEduc</a>
+      <a href="contact.html">Partenariats</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="/cdn-cgi/l/email-protection#6605090812070512260f0b160705124b12090103120e0314480014"><span class="__cf_email__" data-cfemail="197a76776d787a6d59707469787a6d346d767e7c6d717c6b377f6b">[email&#160;protected]</span></a>
+      <a href="contact.html">Nous contacter</a>
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique RGPD</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 IMPACT Together · Association loi 1901 · Tous droits réservés</p>
+    <div class="footer-palette">
+      <span style="background:var(--blue)"></span><span style="background:var(--yellow)"></span>
+      <span style="background:var(--green)"></span><span style="background:var(--pink)"></span>
+      <span style="background:var(--purple)"></span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);});
+
+  function selectAmount(btn, amount) {
+    document.querySelectorAll('.don-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('customAmount').value = '';
+  }
+  function clearActive() {
+    document.querySelectorAll('.don-btn').forEach(b=>b.classList.remove('active'));
+  }
+  function handleDon() {
+    window.open('https://www.helloasso.com/associations/international-movement-for-promoting-advancement-in-community-and-teaching/formulaires/1', '_blank');
+  }
+
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-q').forEach(q=>{q.classList.remove('open');q.nextElementSibling.style.maxHeight='0';});
+    if(!isOpen){btn.classList.add('open');answer.style.maxHeight=answer.scrollHeight+'px';}
+  }
+
+  // Animate chart bars when visible
+  const chartObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.chart-bar-fill').forEach(bar=>{
+          setTimeout(()=>{bar.style.width=bar.dataset.width;},200);
+        });
+        chartObserver.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  const c
